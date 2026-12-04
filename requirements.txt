@@ -1,0 +1,8 @@
+pydantic>=2
+dateparser>=1.2
+beautifulsoup4>=4.12
+tzdata
+google-genai
+google-api-python-client
+google-auth-oauthlib
+python-dotenv

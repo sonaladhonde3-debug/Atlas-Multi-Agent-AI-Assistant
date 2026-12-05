@@ -18,7 +18,7 @@ def extract_llm(subject: str, sender: str, sent_at: str, text: str) -> tuple[Ext
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     prompt = f"From: {sender}\nSent: {sent_at}\nSubject: {subject}\n\n--- EMAIL BODY ---\n{text[:12000]}"
     resp = client.models.generate_content(
-        model=os.environ["ATLAS_MODEL"],
+        model=os.getenv("ATLAS_MODEL") or "gemini-3.5-flash-lite",
         contents=prompt,
         config={
             "system_instruction": SYSTEM,
